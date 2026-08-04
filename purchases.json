@@ -1,0 +1,15 @@
+{
+  "purchases": [
+    {
+      "actor": "user:local-web",
+      "id": "purchase_9af2bb0419e346a284e0a1e5bfb405e6",
+      "item": "Тест синхронизации",
+      "note": "",
+      "purchased_at": "2026-08-04T21:02:37.060097+00:00",
+      "quantity": 1.0,
+      "recorded_at": "2026-08-04T21:02:37.060166+00:00",
+      "total_cost": 1.0,
+      "unit": "шт"
+    }
+  ]
+}

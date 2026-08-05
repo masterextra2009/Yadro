@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Cortex">
+  <title>Cortex — знак, монохром (currentColor)</title>
+  <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round">
+    <path d="M93.57 28.76 A46 46 0 1 0 93.57 99.24"/>
+    <path d="M83.93 40.25 A31 31 0 1 0 83.93 87.75"/>
+    <path d="M74.29 51.74 A16 16 0 1 0 74.29 76.26"/>
+  </g>
+  <circle cx="64" cy="64" r="5.5" fill="currentColor"/>
+</svg>

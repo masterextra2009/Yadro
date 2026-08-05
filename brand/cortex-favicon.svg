@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Cortex">
+  <title>Cortex — иконка приложения / favicon (упрощённый знак)</title>
+  <defs>
+    <linearGradient id="cortexGradF" x1="24" y1="24" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8F82FF"/>
+      <stop offset="1" stop-color="#5BE7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#0A0F1F"/>
+  <g transform="translate(64 64) scale(0.8) translate(-64 -64)">
+    <g fill="none" stroke="url(#cortexGradF)" stroke-width="13" stroke-linecap="round">
+      <path d="M91 31.83 A42 42 0 1 0 91 96.17"/>
+      <path d="M76.86 48.68 A20 20 0 1 0 76.86 79.32"/>
+    </g>
+    <circle cx="64" cy="64" r="5" fill="url(#cortexGradF)"/>
+  </g>
+</svg>

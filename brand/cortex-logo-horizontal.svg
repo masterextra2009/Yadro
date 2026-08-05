@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 128" width="336" height="128" role="img" aria-label="Cortex">
+  <title>Cortex — горизонтальный логотип</title>
+  <defs>
+    <linearGradient id="cortexGradH" x1="6" y1="25" x2="72" y2="103" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B4BE8"/>
+      <stop offset="1" stop-color="#2ED3E0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(-3.94 15.06) scale(0.765)">
+    <g fill="none" stroke="url(#cortexGradH)" stroke-width="10" stroke-linecap="round">
+      <path d="M93.57 28.76 A46 46 0 1 0 93.57 99.24"/>
+      <path d="M83.93 40.25 A31 31 0 1 0 83.93 87.75"/>
+      <path d="M74.29 51.74 A16 16 0 1 0 74.29 76.26"/>
+    </g>
+    <circle cx="64" cy="64" r="5.5" fill="url(#cortexGradH)"/>
+  </g>
+  <text x="96" y="86" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.2" fill="#0A0F1F">Cortex</text>
+</svg>

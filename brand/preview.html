@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortex — знак</title>
+<style>
+  :root {
+    --paper:      #F6F6FA;
+    --surface:    #FFFFFF;
+    --ink:        #0A0F1F;
+    --ink-soft:   #454B63;
+    --muted:      #757C95;
+    --rule:       #E1E2EE;
+    --rule-soft:  #EDEEF6;
+    --g1:         #5B4BE8;
+    --g2:         #2ED3E0;
+    --chip:       #EEEEF8;
+    --shadow:     0 1px 2px rgba(10,15,31,.05), 0 12px 32px -18px rgba(10,15,31,.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:     #080C18;
+      --surface:   #111828;
+      --ink:       #EEF0F8;
+      --ink-soft:  #B4BACD;
+      --muted:     #7E86A0;
+      --rule:      #222B42;
+      --rule-soft: #1A2133;
+      --g1:        #8F82FF;
+      --g2:        #5BE7F0;
+      --chip:      #1B2338;
+      --shadow:    0 1px 2px rgba(0,0,0,.4), 0 14px 34px -18px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:     #080C18;
+    --surface:   #111828;
+    --ink:       #EEF0F8;
+    --ink-soft:  #B4BACD;
+    --muted:     #7E86A0;
+    --rule:      #222B42;
+    --rule-soft: #1A2133;
+    --g1:        #8F82FF;
+    --g2:        #5BE7F0;
+    --chip:      #1B2338;
+    --shadow:    0 1px 2px rgba(0,0,0,.4), 0 14px 34px -18px rgba(0,0,0,.8);
+  }
+  :root[data-theme="light"] {
+    --paper:     #F6F6FA;
+    --surface:   #FFFFFF;
+    --ink:       #0A0F1F;
+    --ink-soft:  #454B63;
+    --muted:     #757C95;
+    --rule:      #E1E2EE;
+    --rule-soft: #EDEEF6;
+    --g1:        #5B4BE8;
+    --g2:        #2ED3E0;
+    --chip:      #EEEEF8;
+    --shadow:    0 1px 2px rgba(10,15,31,.05), 0 12px 32px -18px rgba(10,15,31,.25);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet { max-width: 940px; margin: 0 auto; padding: 0 28px 96px; }
+
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-weight: 750;
+    margin: 14px 0 0;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(24px, 3.4vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: 17px;
+    letter-spacing: -.01em;
+    font-weight: 650;
+    margin: 0;
+  }
+  p { margin: 0; max-width: 66ch; color: var(--ink-soft); }
+  p.lede { font-size: 19px; color: var(--ink-soft); }
+  strong { color: var(--ink); font-weight: 620; }
+
+  header.masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 56px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  section:last-of-type { border-bottom: 0; }
+
+  .sec-head { display: flex; flex-direction: column; gap: 10px; }
+
+  /* ---- stage: where a mark is shown at full size ---- */
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 28px;
+  }
+  .stage.tall { padding: 56px 28px; }
+
+  .cols { display: grid; gap: 20px; }
+  @media (min-width: 720px) {
+    .cols.two   { grid-template-columns: 1fr 1fr; }
+    .cols.three { grid-template-columns: repeat(3, 1fr); }
+    .cols.split { grid-template-columns: 1.05fr .95fr; align-items: start; gap: 36px; }
+  }
+
+  /* ---- reasoning list: numbered because it is a reading order of the mark ---- */
+  ul.reasons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  ul.reasons li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: baseline; }
+  ul.reasons .key {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--muted);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+  ul.reasons p { margin: 4px 0 0; font-size: 15px; }
+
+  /* ---- concept cards ---- */
+  .concept {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .concept .art {
+    display: flex; align-items: center; justify-content: center;
+    padding: 38px 20px 30px;
+    gap: 22px;
+  }
+  .concept .body { padding: 0 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+  .concept .body p { font-size: 14.5px; line-height: 1.55; }
+  .verdict {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .verdict.picked { color: var(--ink); }
+  .verdict .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .verdict.picked .dot { background: linear-gradient(135deg, var(--g1), var(--g2)); }
+
+  /* ---- palette ---- */
+  .swatches { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 720px) { .swatches { grid-template-columns: repeat(3, 1fr); } }
+  .sw {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .sw .fill { height: 76px; box-shadow: inset 0 0 0 1px rgba(117,124,149,.22); }
+  .sw .meta { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .sw .name { font-size: 13.5px; font-weight: 620; }
+  .sw .hex {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .sw .use { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+  /* ---- rules ---- */
+  .rulebox {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rulebox h3 { margin-bottom: 2px; }
+  .rulebox p, .rulebox li { font-size: 14.5px; }
+  .rulebox ul { margin: 0; padding-left: 18px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 6px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-end; }
+  .sizes figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  .sizes figcaption {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- in-use mockups ---- */
+  .mock {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .mock .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .mock .nav {
+    display: flex; gap: 18px; font-size: 12.5px; color: var(--muted);
+  }
+  .mock .canvas { height: 92px; background: linear-gradient(var(--rule-soft), transparent); }
+  /* both mockups keep their own ground: they demonstrate light and dark usage,
+     so neither may follow the page theme */
+  .mock.on-light { background: #FFFFFF; border-color: #E1E2EE; }
+  .mock.on-light .bar { border-bottom-color: #EDEEF6; }
+  .mock.on-light .nav { color: #757C95; }
+  .mock.on-light .canvas { background: linear-gradient(#EDEEF6, transparent); }
+  .mock.on-dark { background: #0A0F1F; border-color: #1D2740; }
+  .mock.on-dark .bar { border-bottom-color: #1A2338; }
+  .mock.on-dark .nav { color: #79839F; }
+  .mock.on-dark .canvas { background: linear-gradient(#0E1526, transparent); }
+
+  .tab {
+    display: flex; align-items: center; gap: 9px;
+    background: var(--chip);
+    border: 1px solid var(--rule);
+    border-radius: 8px 8px 0 0;
+    padding: 9px 16px 9px 12px;
+    width: fit-content;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ---- file table ---- */
+  .files { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .files th, .files td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  .files th {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500;
+    border-bottom-color: var(--rule);
+  }
+  .files td code {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; color: var(--ink); white-space: nowrap;
+  }
+  .files td:last-child { color: var(--ink-soft); }
+  .scroll-x { overflow-x: auto; }
+
+  .grad-text {
+    background: linear-gradient(120deg, var(--g1), var(--g2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  svg { display: block; }
+  .mark-ink { color: var(--ink); }
+</style>
+
+<!-- shared gradient, referenced by every inline mark on the page -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="cg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--g1)"/>
+      <stop offset="1" stop-color="var(--g2)"/>
+    </linearGradient>
+    <linearGradient id="cgFlat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--g1)"/>
+      <stop offset="1" stop-color="var(--g2)"/>
+    </linearGradient>
+    <g id="markPaths">
+      <g fill="none" stroke="url(#cg)" stroke-width="10" stroke-linecap="round">
+        <path d="M93.57 28.76 A46 46 0 1 0 93.57 99.24"/>
+        <path d="M83.93 40.25 A31 31 0 1 0 83.93 87.75"/>
+        <path d="M74.29 51.74 A16 16 0 1 0 74.29 76.26"/>
+      </g>
+      <circle cx="64" cy="64" r="5.5" fill="url(#cg)"/>
+    </g>
+    <g id="markFav">
+      <g fill="none" stroke="url(#cg)" stroke-width="13" stroke-linecap="round">
+        <path d="M91 31.83 A42 42 0 1 0 91 96.17"/>
+        <path d="M76.86 48.68 A20 20 0 1 0 76.86 79.32"/>
+      </g>
+      <circle cx="64" cy="64" r="5" fill="url(#cg)"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <p class="eyebrow">Айдентика · знак и правила · v1</p>
+    <h1>Cortex</h1>
+    <p class="lede">Три вложенные дуги, раскрытые вправо, и точка в центре. Буква&nbsp;C, слои коры и сигнал, который доходит до ядра, — одной фигурой.</p>
+    <div class="stage tall" style="margin-top:14px">
+      <svg viewBox="0 0 336 128" width="336" height="128" role="img" aria-label="Логотип Cortex">
+        <g transform="translate(-3.94 15.06) scale(0.765)"><use href="#markPaths"/></g>
+        <text x="96" y="86" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+              font-size="62" font-weight="700" letter-spacing="-1.2" fill="currentColor">Cortex</text>
+      </svg>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">Знак</p>
+      <h2>Что здесь читается</h2>
+    </div>
+    <div class="cols split">
+      <div class="stage tall">
+        <svg viewBox="0 0 128 128" width="216" height="216" role="img" aria-label="Знак Cortex"><use href="#markPaths"/></svg>
+      </div>
+      <ul class="reasons">
+        <li>
+          <span class="key">C</span>
+          <div>
+            <h3>Буква названия</h3>
+            <p>Разрыв справа удерживает форму открытой: знак не замкнут в кольцо, в него можно войти.</p>
+          </div>
+        </li>
+        <li>
+          <span class="key">СЛОИ</span>
+          <div>
+            <h3>Кора</h3>
+            <p>Дуги идут слоями — как срез коры. Снаружи внутрь: сигнал проходит уровень за уровнем.</p>
+          </div>
+        </li>
+        <li>
+          <span class="key">·</span>
+          <div>
+            <h3>Ядро</h3>
+            <p>Точка в центре — итог, решение. Она же живёт отдельно в интерфейсе: индикатор, буллит, состояние загрузки.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">Конструкция</p>
+      <h2>Одна константа на всю сетку</h2>
+      <p>Радиусы 46 / 31 / 16 при штрихе 10 дают ровно 5 единиц воздуха между дугами. Это и есть причина, по которой знак не заплывает при уменьшении: просвет никогда не становится тоньше половины штриха.</p>
+    </div>
+    <div class="stage tall">
+      <svg viewBox="-10 -10 148 148" width="380" height="380" role="img"
+           aria-label="Чертёж знака: сетка 128, направляющие окружности радиусов 46, 31 и 16, штрих 10">
+        <g stroke="var(--rule)" stroke-width="0.5">
+          <path d="M0 0H128M0 16H128M0 32H128M0 48H128M0 64H128M0 80H128M0 96H128M0 112H128M0 128H128"/>
+          <path d="M0 0V128M16 0V128M32 0V128M48 0V128M64 0V128M80 0V128M96 0V128M112 0V128M128 0V128"/>
+        </g>
+        <rect x="0" y="0" width="128" height="128" fill="none" stroke="var(--muted)" stroke-width="0.6" opacity=".55"/>
+        <g fill="none" stroke="var(--muted)" stroke-width="0.6" stroke-dasharray="2.5 2.5" opacity=".75">
+          <circle cx="64" cy="64" r="46"/>
+          <circle cx="64" cy="64" r="31"/>
+          <circle cx="64" cy="64" r="16"/>
+        </g>
+        <use href="#markPaths" opacity=".95"/>
+        <!-- radius callout, laid into the mouth of the C -->
+        <g stroke="var(--ink)" stroke-width="0.6" opacity=".85">
+          <path d="M64 64H115" stroke-dasharray="1.5 2"/>
+          <path d="M80 61.5V66.5M95 61.5V66.5M110 61.5V66.5"/>
+        </g>
+        <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="5.4" fill="var(--ink-soft)" text-anchor="middle">
+          <text x="80" y="58.6">16</text>
+          <text x="95" y="58.6">31</text>
+          <text x="110" y="58.6">46</text>
+        </g>
+        <!-- stroke weight callout on the outer arc -->
+        <g stroke="var(--ink)" stroke-width="0.6" opacity=".85" fill="none">
+          <path d="M13 60V68M23 60V68"/>
+          <path d="M13 64H23"/>
+          <path d="M18 68L4 84"/>
+        </g>
+        <text x="3" y="88" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="5.4"
+              fill="var(--ink-soft)" text-anchor="end">10</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">Концепции</p>
+      <h2>Три направления, одно выбрано</h2>
+      <p>Все три собраны на одной сетке и одной палитре, поэтому сравнивать можно честно. Решающий тест — 32&nbsp;px: там, где знак живёт чаще всего.</p>
+    </div>
+    <div class="cols three">
+
+      <article class="concept">
+        <div class="art">
+          <svg viewBox="0 0 128 128" width="104" height="104" role="img" aria-label="Концепция A"><use href="#markPaths"/></svg>
+          <svg viewBox="0 0 128 128" width="32" height="32" aria-hidden="true"><use href="#markPaths"/></svg>
+        </div>
+        <div class="body">
+          <span class="verdict picked"><span class="dot"></span>Выбрано</span>
+          <h3>A · Кортикальная C</h3>
+          <p>Держит букву и на 216, и на 32&nbsp;px. Даёт отдельный элемент — точку-ядро — для интерфейса.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <div class="art">
+          <svg viewBox="0 0 128 128" width="104" height="104" role="img" aria-label="Концепция B, синапс">
+            <g stroke="url(#cg)" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M83 31.1 L45 31.1 L26 64 L45 96.9 L83 96.9"/>
+              <path d="M45 31.1 L64 64 L45 96.9" opacity="0.4"/>
+            </g>
+            <g fill="var(--surface)" stroke="url(#cg)" stroke-width="5">
+              <circle cx="45" cy="31.1" r="7"/><circle cx="26" cy="64" r="7"/>
+              <circle cx="45" cy="96.9" r="7"/><circle cx="83" cy="96.9" r="7"/>
+            </g>
+            <circle cx="83" cy="31.1" r="9.5" fill="url(#cg)"/>
+            <circle cx="64" cy="64" r="4" fill="url(#cg)" opacity="0.5"/>
+          </svg>
+          <svg viewBox="0 0 128 128" width="32" height="32" aria-hidden="true">
+            <g stroke="url(#cg)" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M83 31.1 L45 31.1 L26 64 L45 96.9 L83 96.9"/>
+              <path d="M45 31.1 L64 64 L45 96.9" opacity="0.4"/>
+            </g>
+            <g fill="var(--surface)" stroke="url(#cg)" stroke-width="5">
+              <circle cx="45" cy="31.1" r="7"/><circle cx="26" cy="64" r="7"/>
+              <circle cx="45" cy="96.9" r="7"/><circle cx="83" cy="96.9" r="7"/>
+            </g>
+            <circle cx="83" cy="31.1" r="9.5" fill="url(#cg)"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="verdict"><span class="dot"></span>В резерв</span>
+          <h3>B · Синапс</h3>
+          <p>Прямее говорит про связи, активный узел залит. Но на 32&nbsp;px узлы слипаются с линиями — только крупные форматы.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <div class="art">
+          <svg viewBox="0 0 128 128" width="104" height="104" role="img" aria-label="Концепция C, матрица">
+            <g fill="url(#cg)">
+              <circle cx="42" cy="20" r="7.5"/><circle cx="64" cy="20" r="7.5"/><circle cx="86" cy="20" r="7.5"/>
+              <circle cx="20" cy="42" r="7.5"/><circle cx="108" cy="42" r="7.5"/>
+              <circle cx="20" cy="64" r="7.5"/>
+              <circle cx="20" cy="86" r="7.5"/><circle cx="108" cy="86" r="7.5"/>
+              <circle cx="42" cy="108" r="7.5"/><circle cx="64" cy="108" r="7.5"/><circle cx="86" cy="108" r="7.5"/>
+            </g>
+            <circle cx="64" cy="64" r="4.5" fill="url(#cg)" opacity="0.45"/>
+          </svg>
+          <svg viewBox="0 0 128 128" width="32" height="32" aria-hidden="true">
+            <g fill="url(#cg)">
+              <circle cx="42" cy="20" r="7.5"/><circle cx="64" cy="20" r="7.5"/><circle cx="86" cy="20" r="7.5"/>
+              <circle cx="20" cy="42" r="7.5"/><circle cx="108" cy="42" r="7.5"/>
+              <circle cx="20" cy="64" r="7.5"/>
+              <circle cx="20" cy="86" r="7.5"/><circle cx="108" cy="86" r="7.5"/>
+              <circle cx="42" cy="108" r="7.5"/><circle cx="64" cy="108" r="7.5"/><circle cx="86" cy="108" r="7.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="verdict"><span class="dot"></span>В резерв</span>
+          <h3>C · Матрица</h3>
+          <p>Карта активаций 5×5, отлично анимируется — точки загораются по очереди. Но как кольцо ближе к O, чем к C.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">Палитра</p>
+      <h2>Одна диагональ, две пары</h2>
+      <p>Градиент всегда идёт под 45° сверху-слева вниз-направо. На тёмном фоне работает осветлённая пара — исходная на <code>#0A0F1F</code> теряет контраст.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw">
+        <div class="fill" style="background:#5B4BE8"></div>
+        <div class="meta"><span class="name">Cortex Violet</span><span class="hex">#5B4BE8</span><span class="use">Начало градиента, светлый фон</span></div>
+      </div>
+      <div class="sw">
+        <div class="fill" style="background:#2ED3E0"></div>
+        <div class="meta"><span class="name">Cortex Cyan</span><span class="hex">#2ED3E0</span><span class="use">Конец градиента, светлый фон</span></div>
+      </div>
+      <div class="sw">
+        <div class="fill" style="background:#0A0F1F"></div>
+        <div class="meta"><span class="name">Ink</span><span class="hex">#0A0F1F</span><span class="use">Надпись, подложка иконки</span></div>
+      </div>
+      <div class="sw">
+        <div class="fill" style="background:#8F82FF"></div>
+        <div class="meta"><span class="name">Violet Light</span><span class="hex">#8F82FF</span><span class="use">Начало градиента, тёмный фон</span></div>
+      </div>
+      <div class="sw">
+        <div class="fill" style="background:#5BE7F0"></div>
+        <div class="meta"><span class="name">Cyan Light</span><span class="hex">#5BE7F0</span><span class="use">Конец градиента, тёмный фон</span></div>
+      </div>
+      <div class="sw">
+        <div class="fill" style="background:#F4F6FF"></div>
+        <div class="meta"><span class="name">Paper</span><span class="hex">#F4F6FF</span><span class="use">Надпись на тёмном фоне</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">Правила</p>
+      <h2>Охранное поле и минимальный размер</h2>
+    </div>
+    <div class="cols two">
+      <div class="rulebox">
+        <h3>Воздух вокруг</h3>
+        <p>Свободное поле — две толщины штриха знака, по 20 единиц сетки с каждой стороны. Внутрь ничего не заходит.</p>
+        <div class="stage" style="margin-top:6px">
+          <svg viewBox="-40 -40 208 208" width="240" height="240" role="img" aria-label="Схема охранного поля">
+            <rect x="-20" y="-20" width="168" height="168" fill="none" stroke="var(--muted)"
+                  stroke-width="0.8" stroke-dasharray="4 3" opacity=".8"/>
+            <rect x="0" y="0" width="128" height="128" fill="none" stroke="var(--rule)" stroke-width="0.8"/>
+            <use href="#markPaths"/>
+            <g stroke="var(--ink)" stroke-width="0.7" opacity=".7" fill="none">
+              <path d="M-20 -26H0"/><path d="M-20 -29.5V-22.5M0 -29.5V-22.5"/>
+            </g>
+            <text x="-10" y="-33" font-family="ui-monospace, Menlo, monospace" font-size="7.5"
+                  fill="var(--ink-soft)" text-anchor="middle">2×10</text>
+          </svg>
+        </div>
+      </div>
+      <div class="rulebox">
+        <h3>Минимальный размер</h3>
+        <div class="sizes">
+          <figure>
+            <svg viewBox="0 0 128 128" width="64" height="64" aria-hidden="true"><use href="#markPaths"/></svg>
+            <figcaption>64 px</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 128 128" width="32" height="32" aria-hidden="true"><use href="#markPaths"/></svg>
+            <figcaption>32 px</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 128 128" width="20" height="20" aria-hidden="true"><use href="#markPaths"/></svg>
+            <figcaption>20 px · предел</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 128 128" width="20" height="20" aria-hidden="true">
+              <rect width="128" height="128" rx="28" fill="#0A0F1F"/>
+              <g transform="translate(64 64) scale(0.8) translate(-64 -64)"><use href="#markFav"/></g>
+            </svg>
+            <figcaption>ниже — иконка</figcaption>
+          </figure>
+        </div>
+        <p style="margin-top:4px">Знак — от 20&nbsp;px и 8&nbsp;мм. Горизонтальный локап — от 120&nbsp;px по ширине и 32&nbsp;мм. Всё, что мельче, — <code>cortex-favicon.svg</code>: там на одну дугу меньше.</p>
+        <h3 style="margin-top:8px">Нельзя</h3>
+        <ul>
+          <li>разворачивать разрыв влево или наклонять знак;</li>
+          <li>добавлять тень, обводку, произвольные цвета;</li>
+          <li>разъединять знак и надпись внутри локапа;</li>
+          <li>класть цветной знак на фото — там только белый монохром.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">В деле</p>
+      <h2>Как это выглядит на местах</h2>
+    </div>
+    <div class="cols two">
+      <div class="mock on-light">
+        <div class="bar">
+          <svg viewBox="0 0 336 128" width="118" height="45" role="img" aria-label="Cortex в шапке светлой темы">
+            <defs>
+              <linearGradient id="cgLightFixed" x1="6" y1="25" x2="72" y2="103" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#5B4BE8"/><stop offset="1" stop-color="#2ED3E0"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(-3.94 15.06) scale(0.765)">
+              <g fill="none" stroke="url(#cgLightFixed)" stroke-width="10" stroke-linecap="round">
+                <path d="M93.57 28.76 A46 46 0 1 0 93.57 99.24"/>
+                <path d="M83.93 40.25 A31 31 0 1 0 83.93 87.75"/>
+                <path d="M74.29 51.74 A16 16 0 1 0 74.29 76.26"/>
+              </g>
+              <circle cx="64" cy="64" r="5.5" fill="url(#cgLightFixed)"/>
+            </g>
+            <text x="96" y="86" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+                  font-size="62" font-weight="700" letter-spacing="-1.2" fill="#0A0F1F">Cortex</text>
+          </svg>
+          <span class="nav"><span>Тарифы</span><span>Заявки</span><span>Отчёты</span></span>
+        </div>
+        <div class="canvas"></div>
+      </div>
+      <div class="mock on-dark">
+        <div class="bar">
+          <svg viewBox="0 0 336 128" width="118" height="45" role="img" aria-label="Cortex в шапке тёмной темы">
+            <defs>
+              <linearGradient id="cgDarkFixed" x1="6" y1="25" x2="72" y2="103" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#8F82FF"/><stop offset="1" stop-color="#5BE7F0"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(-3.94 15.06) scale(0.765)">
+              <g fill="none" stroke="url(#cgDarkFixed)" stroke-width="10" stroke-linecap="round">
+                <path d="M93.57 28.76 A46 46 0 1 0 93.57 99.24"/>
+                <path d="M83.93 40.25 A31 31 0 1 0 83.93 87.75"/>
+                <path d="M74.29 51.74 A16 16 0 1 0 74.29 76.26"/>
+              </g>
+              <circle cx="64" cy="64" r="5.5" fill="url(#cgDarkFixed)"/>
+            </g>
+            <text x="96" y="86" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+                  font-size="62" font-weight="700" letter-spacing="-1.2" fill="#F4F6FF">Cortex</text>
+          </svg>
+          <span class="nav"><span>Тарифы</span><span>Заявки</span><span>Отчёты</span></span>
+        </div>
+        <div class="canvas"></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end">
+      <div class="tab">
+        <svg viewBox="0 0 128 128" width="16" height="16" aria-hidden="true">
+          <rect width="128" height="128" rx="28" fill="#0A0F1F"/>
+          <g transform="translate(64 64) scale(0.8) translate(-64 -64)"><use href="#markFav"/></g>
+        </svg>
+        Cortex — тарифы
+      </div>
+      <svg viewBox="0 0 128 128" width="64" height="64" role="img" aria-label="Иконка приложения">
+        <rect width="128" height="128" rx="28" fill="#0A0F1F"/>
+        <g transform="translate(64 64) scale(0.8) translate(-64 -64)"><use href="#markFav"/></g>
+      </svg>
+      <svg viewBox="0 0 128 128" width="44" height="44" role="img" aria-label="Знак в один цвет">
+        <g class="mark-ink" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round">
+          <path d="M93.57 28.76 A46 46 0 1 0 93.57 99.24"/>
+          <path d="M83.93 40.25 A31 31 0 1 0 83.93 87.75"/>
+          <path d="M74.29 51.74 A16 16 0 1 0 74.29 76.26"/>
+        </g>
+        <circle cx="64" cy="64" r="5.5" fill="currentColor" class="mark-ink"/>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">Файлы</p>
+      <h2>Что лежит в <code>brand/</code></h2>
+    </div>
+    <div class="scroll-x">
+      <table class="files">
+        <thead>
+          <tr><th>Файл</th><th>Назначение</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>cortex-mark.svg</code></td><td>Знак в цвете — основная единица бренда</td></tr>
+          <tr><td><code>cortex-mark-mono.svg</code></td><td>Знак в один цвет, наследует <code>currentColor</code></td></tr>
+          <tr><td><code>cortex-logo-horizontal.svg</code></td><td>Горизонтальный локап, светлый фон</td></tr>
+          <tr><td><code>cortex-logo-horizontal-dark.svg</code></td><td>Горизонтальный локап, тёмный фон</td></tr>
+          <tr><td><code>cortex-logo-stacked.svg</code></td><td>Вертикальный локап — соцсети, мерч</td></tr>
+          <tr><td><code>cortex-favicon.svg</code></td><td>Иконка приложения и favicon</td></tr>
+          <tr><td><code>concepts/concept-b-synapse.svg</code></td><td>Альтернатива B</td></tr>
+          <tr><td><code>concepts/concept-c-matrix.svg</code></td><td>Альтернатива C</td></tr>
+          <tr><td><code>README.md</code></td><td>Правила использования целиком</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:14.5px">Надпись «Cortex» в локапах — живой текст. Перед печатью переведите её в кривые: без Inter на машине подставится запасной шрифт и метрики поедут.</p>
+  </section>
+
+</div>
+</html>
